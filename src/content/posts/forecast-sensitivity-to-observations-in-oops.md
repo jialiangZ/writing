@@ -8,13 +8,21 @@ tags: ["data-assimilation", "fsoi", "adjoint", "ecmwf", "oops", "observation-imp
 ---
 
 > [!note] 速览卡片
-> **论文**：*Forecast sensitivity to observations in OOPS*（Marcin Chrust、Magnus Lindskog，ECMWF Technical Memorandum 939，2026 年 11 月，24 页）
+> **论文**：*Forecast sensitivity to observations in OOPS*
+>
+> **作者**：Marcin Chrust、Magnus Lindskog
+>
+> **出处**：ECMWF Technical Memorandum 939，2026 年 11 月，24 页
+>
 > **一句话结论**：ECMWF 将基于伴随的观测影响诊断（FSOI）从 IFS 移植到 OOPS：默认把变分质量控制权重纳入影响时，34 个循环的总影响为 IFS 的 0.778，同一定义下两个循环为 0.97。两种定义都无法闭合实测预报误差变化；IFS 未加权更接近 Langland–Baker 估计只是两误差抵消。
+>
 > **三条要点**
 > 1. **方法**：`ForecastSensitivity` 算预报误差梯度 $g_a,g_b$，平方根最小化器的 FSOI 模式解一次线性问题得逐观测影响；关键是把梯度当**对偶向量**，用伴随谱变换跨 O256/N128 网格搬运。
 > 2. **关键结果**：$C\varepsilon$ 相关与振幅比均 1.0000；大中尺度梯度相关至少 0.95；34 循环默认 OOPS/IFS 为 0.778，同定义两循环 0.97；OOPS 带权影响占所分解估计的 0.82，IFS 不带权为 1.06。
 > 3. **边界 / 记忆点**：IFS 更接近估计，是因为把 varQC 剔除的偏差重新计入，抵消了 FSOI 共有的约 18% 低估；两者都不是真实非线性、带质量控制分析的敏感性，且误差范数与 FSOI 指向不同同化。
+>
 > **适合谁读 · 难度**：资料同化、数值预报、伴随方法或业务系统移植读者；需要一点 4D-Var 基础。
+>
 > **代码 / 数据 / 项目页**：暂未找到公开代码或数据包；附录 A 给出 ECMWF 内部仓库分支与 JIRA 线索（IFS-4937）。
 
 ## 导语

@@ -118,6 +118,91 @@
     }
   }
 
+  /* ===== Algorithm blocks (rehypeAlgorithm) ===== */
+  /* Typeset as a paper-style float: header rule, grid-aligned steps, muted
+     comments. Grid instead of spaces because CJK is not monospaced. */
+  .app-prose .algorithm {
+    @apply my-8 overflow-x-auto rounded-lg border;
+    border-color: var(--color-border);
+    container-type: inline-size;
+  }
+
+  .app-prose .algo-head {
+    @apply flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b px-4 py-2.5;
+    border-color: var(--color-border);
+    background: color-mix(in oklab, var(--color-muted) 45%, transparent);
+  }
+
+  .app-prose .algo-label {
+    @apply text-foreground font-mono text-sm font-semibold tracking-wide whitespace-nowrap;
+  }
+
+  .app-prose .algo-title {
+    @apply text-foreground/80 text-sm font-medium;
+  }
+
+  .app-prose .algo-body {
+    @apply min-w-[34rem] px-4 py-2;
+  }
+
+  .app-prose .algo-row {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 0.9rem;
+    @apply items-baseline py-[0.3rem];
+  }
+
+  .app-prose .algo-io {
+    grid-template-columns: 1fr;
+    @apply pt-1 pb-1.5;
+  }
+
+  .app-prose .algo-io + .app-prose .algo-io,
+  .app-prose .algo-io {
+    padding-left: 0;
+  }
+
+  .app-prose .algo-io-line {
+    @apply text-muted-foreground text-sm;
+    font-style: italic;
+  }
+
+  .app-prose .algo-role {
+    @apply text-foreground not-italic font-semibold;
+  }
+
+  .app-prose .algo-no {
+    @apply text-muted-foreground font-mono text-right text-[0.82rem] leading-relaxed tabular-nums;
+    @apply select-none;
+  }
+
+  .app-prose .algo-code {
+    @apply text-foreground font-mono text-[0.86rem] leading-relaxed wrap-break-word;
+  }
+
+  .app-prose .algo-note {
+    @apply text-muted-foreground text-[0.84rem] leading-relaxed;
+    grid-column: 3;
+  }
+
+  .app-prose .algo-note::before {
+    content: "\25B7";
+    @apply text-accent/80;
+    margin-right: 0.45em;
+    font-size: 0.8em;
+  }
+
+  /* narrow containers: drop the comment column below its step */
+  @container (max-width: 40rem) {
+    .app-prose .algo-row {
+      grid-template-columns: 2.4rem minmax(0, 1fr);
+    }
+    .app-prose .algo-note {
+      grid-column: 2;
+      @apply pt-0.5;
+    }
+  }
+
   /* ===== Code Blocks & Syntax Highlighting ===== */
   .astro-code {
     @apply outline-border flex border bg-(--shiki-light-bg) text-(--shiki-light) [&_span]:text-(--shiki-light);
